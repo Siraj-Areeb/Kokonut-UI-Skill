@@ -1,6 +1,6 @@
 # Third-party notice
 
-`.claude/skills/kokonut-ui-pro-max/data/catalog.json` is derived from https://github.com/kokonut-labs/kokonutui
+`.claude/skills/kokonutui-skill/data/catalog.json` is derived from https://github.com/kokonut-labs/kokonutui
 
 ```text
 MIT License

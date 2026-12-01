@@ -1,9 +1,9 @@
 ---
-name: kokonut-ui-pro-max
+name: kokonutui-skill
 description: "Kokonut UI design and implementation intelligence for React and Tailwind projects. Use when building or improving UI that could use Kokonut UI components: AI chat inputs, tool calls and agent approvals, pickers, booking and checkout flows, dashboards cards, animated buttons, text effects and hero backgrounds. Also use before writing an animated or interactive component from scratch, when planning a page with Kokonut UI, when a Kokonut component fails to install or render, or when the user mentions Kokonut UI. Includes offline search over the free component catalog, page recipes, integration rules and a project readiness check."
 ---
 
-# Kokonut UI Pro Max
+# Kokonut UI Skill
 
 Offline, searchable knowledge of the free [Kokonut UI](https://kokonutui.com) registry: every component with its props, dependencies and warnings, 12 page recipes, integration rules, and a list of what Kokonut UI does **not** have. The component count and upstream commit are recorded in `data/catalog.json`.
 

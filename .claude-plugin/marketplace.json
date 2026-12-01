@@ -1,11 +1,11 @@
 {
-  "name": "kokonut-ui-pro-max-skill",
+  "name": "kokonutui-skill",
   "owner": {
-    "name": "kokonut-ui-pro-max contributors"
+    "name": "kokonutui-skill contributors"
   },
   "plugins": [
     {
-      "name": "kokonut-ui-pro-max",
+      "name": "kokonutui-skill",
       "source": "./",
       "description": "Kokonut UI design and implementation intelligence for AI coding assistants.",
       "version": "1.0.0",

@@ -12,7 +12,7 @@ import shutil
 import sys
 from pathlib import Path
 
-NAME = "kokonut-ui-pro-max"
+NAME = "kokonutui-skill"
 SOURCE = Path(__file__).resolve().parent / ".claude" / "skills" / NAME
 # (project folder, home folder)
 TARGETS = {

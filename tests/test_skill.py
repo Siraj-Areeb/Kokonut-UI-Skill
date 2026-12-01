@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parent.parent / ".claude" / "skills" / "kokonut-ui-pro-max"
+SKILL = Path(__file__).resolve().parent.parent / ".claude" / "skills" / "kokonutui-skill"
 sys.path.insert(0, str(SKILL / "scripts"))
 
 import doctor  # noqa: E402
