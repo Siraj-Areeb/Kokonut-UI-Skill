@@ -1,0 +1,169 @@
+[
+  {
+    "id": "ai-chat",
+    "title": "AI chat app",
+    "keywords": ["ai chat", "chatbot", "chatgpt", "assistant", "llm", "conversation", "copilot", "prompt", "messaging"],
+    "sections": [
+      {"slot": "Composer", "pick": ["ai-prompt"], "alternatives": ["ai-input-search", "ai-voice"], "why": "The one input users touch on every turn. Pick a single composer."},
+      {"slot": "Waiting state", "pick": ["ai-text-loading"], "alternatives": ["ai-loading"], "why": "ai-text-loading for a short wait, ai-loading when there are named steps."},
+      {"slot": "Grounded answers", "pick": ["ai-citations"], "alternatives": [], "why": "Only if answers have real sources."},
+      {"slot": "Attachments", "pick": ["ai-attachment"], "alternatives": ["ai-upload"], "why": "Only if the backend can read files."}
+    ],
+    "optional": ["ai-branches", "ai-context-meter", "ai-message-queue", "ai-memory", "ai-redact"],
+    "avoid": ["Two composers on the same screen", "Showing citations, memory or token alternatives the model API cannot supply"]
+  },
+  {
+    "id": "coding-agent",
+    "title": "Coding or task agent console",
+    "keywords": ["coding agent", "ai agent", "agent dashboard", "devtool", "ide", "code review", "automation", "tool calls", "sub agents", "orchestration", "human in the loop"],
+    "sections": [
+      {"slot": "Run progress", "pick": ["ai-tool-calls"], "alternatives": ["ai-loading"], "why": "Shows what the agent is doing while it does it."},
+      {"slot": "Permission gate", "pick": ["ai-tool-approval"], "alternatives": [], "why": "Required before any tool with side effects runs."},
+      {"slot": "Review changes", "pick": ["ai-diff-review"], "alternatives": ["ai-inline-edit"], "why": "ai-diff-review for files, ai-inline-edit for a selection in a document."},
+      {"slot": "Follow-ups", "pick": ["ai-message-queue"], "alternatives": ["ai-prompt"], "why": "Long runs need input that does not block."},
+      {"slot": "Parallel work", "pick": ["ai-agent-lanes"], "alternatives": [], "why": "Only when sub-agents really run in parallel."}
+    ],
+    "optional": ["ai-model-selector", "ai-context-meter", "ai-connect", "ai-code-run", "status-island"],
+    "avoid": ["Running destructive tools without an approval step", "Decorative animated backgrounds behind logs or diffs"]
+  },
+  {
+    "id": "chat-commerce",
+    "title": "Assistant that completes real-world actions",
+    "keywords": ["chat commerce", "shopping assistant", "booking assistant", "email assistant", "order in chat", "concierge", "support bot", "customer support"],
+    "sections": [
+      {"slot": "Purchase", "pick": ["ai-checkout"], "alternatives": [], "why": "Keeps payment inside the conversation."},
+      {"slot": "Tracking", "pick": ["ai-order-status"], "alternatives": [], "why": "Live delivery state after purchase."},
+      {"slot": "Scheduling", "pick": ["ai-schedule"], "alternatives": ["slot-picker"], "why": "Assistant-proposed meeting times."},
+      {"slot": "Outbound message", "pick": ["ai-send"], "alternatives": ["ai-post"], "why": "Editable draft with an undo window before it goes out."},
+      {"slot": "Escalation", "pick": ["ai-handoff"], "alternatives": [], "why": "A path to a human for support flows."}
+    ],
+    "optional": ["ai-connect", "ai-tool-approval", "ai-redact"],
+    "avoid": ["Wiring payment or send buttons to nothing while the demo state still shows success", "Collecting card data outside your payment provider's approved fields"]
+  },
+  {
+    "id": "saas-landing",
+    "title": "Product or SaaS landing page",
+    "keywords": ["landing page", "saas", "marketing", "homepage", "hero", "startup", "product page", "waitlist"],
+    "sections": [
+      {"slot": "Hero", "pick": ["shape-hero"], "alternatives": ["background-paths", "topo-background", "dot-field", "caustics-background"], "why": "Exactly one hero effect per page."},
+      {"slot": "Headline accent", "pick": ["marker-text"], "alternatives": ["dynamic-text", "type-writer"], "why": "At most one text effect near the hero."},
+      {"slot": "Primary CTA", "pick": ["gradient-button"], "alternatives": ["attract-button", "slide-text-button"], "why": "One high-emphasis button; keep the rest quiet."},
+      {"slot": "Feature showcase", "pick": ["carousel-cards"], "alternatives": ["card-stack"], "why": "Both are image card browsers. For a static feature grid, plain Tailwind is better."}
+    ],
+    "optional": ["switch-button", "scroll-index", "morphic-navbar", "helpful-rating"],
+    "avoid": ["Using bento-grid as a marketing feature grid: it is a draggable dashboard widget grid", "Stacking two canvas backgrounds", "Putting body copy on top of a moving background"]
+  },
+  {
+    "id": "dashboard",
+    "title": "Analytics or admin dashboard",
+    "keywords": ["dashboard", "analytics", "admin", "metrics", "kpi", "monitoring", "internal tool", "revenue", "usage"],
+    "sections": [
+      {"slot": "Layout", "pick": ["bento-grid"], "alternatives": [], "why": "Draggable, resizable widgets. Skip it if users never rearrange the layout."},
+      {"slot": "Headline KPI", "pick": ["metric-card"], "alternatives": [], "why": "Scrubbable revenue trend with segments."},
+      {"slot": "Quota or usage", "pick": ["liquid-gauge"], "alternatives": ["spending-ring"], "why": "liquid-gauge for one quota, spending-ring for a category breakdown."},
+      {"slot": "Health", "pick": ["uptime-card"], "alternatives": ["inline-alert"], "why": "Service history, or an actionable alert."},
+      {"slot": "Command access", "pick": ["action-search-bar"], "alternatives": [], "why": "Keyboard-first navigation."}
+    ],
+    "optional": ["profile-dropdown", "status-island", "empty-state", "notification-stack", "activity-terrain", "smooth-tab"],
+    "avoid": ["Expecting a general charting or data table component: Kokonut UI has neither", "Text effects or hero backgrounds in a dense data view"]
+  },
+  {
+    "id": "fintech",
+    "title": "Payments, wallet or money transfer",
+    "keywords": ["fintech", "payment", "wallet", "money transfer", "banking", "send money", "remittance", "finance", "upi", "spending"],
+    "sections": [
+      {"slot": "Enter amount", "pick": ["amount-pad"], "alternatives": [], "why": "Touch-first amount entry."},
+      {"slot": "Confirm", "pick": ["slide-to-confirm"], "alternatives": ["hold-button"], "why": "Deliberate gesture for an action that cannot be taken back."},
+      {"slot": "Progress", "pick": ["currency-transfer"], "alternatives": [], "why": "Tracks the transfer through its steps. Drive it with the status prop."},
+      {"slot": "Receipt", "pick": ["receipt-printer"], "alternatives": [], "why": "Optional flourish after success."},
+      {"slot": "Overview", "pick": ["spending-ring"], "alternatives": ["metric-card"], "why": "Where the money went."}
+    ],
+    "optional": ["promise-toast", "inline-alert", "card-field"],
+    "avoid": ["Leaving currency-transfer uncontrolled: it then completes by itself as a demo", "Particle or gimmick buttons on money actions"]
+  },
+  {
+    "id": "checkout",
+    "title": "Cart and checkout",
+    "keywords": ["checkout", "ecommerce", "e-commerce", "cart", "store", "shop", "order", "payment form", "food delivery", "tip"],
+    "sections": [
+      {"slot": "Add to cart", "pick": ["cart-button"], "alternatives": [], "why": "Add button that becomes a quantity stepper."},
+      {"slot": "Summary sheet", "pick": ["smooth-drawer"], "alternatives": [], "why": "Mobile bottom sheet with the total."},
+      {"slot": "Delivery point", "pick": ["location-picker"], "alternatives": [], "why": "Only for delivery or pickup."},
+      {"slot": "Card entry", "pick": ["card-field"], "alternatives": [], "why": "Compact card UI. Real card data belongs in your payment provider's fields."},
+      {"slot": "Tip", "pick": ["tip-selector"], "alternatives": [], "why": "Only if tipping applies."},
+      {"slot": "Place order", "pick": ["slide-to-confirm"], "alternatives": ["particle-button"], "why": "One clear final action."}
+    ],
+    "optional": ["receipt-printer", "inline-alert", "promise-toast"],
+    "avoid": ["Sending raw card numbers from card-field to your own server"]
+  },
+  {
+    "id": "booking",
+    "title": "Booking: events, travel and appointments",
+    "keywords": ["booking", "reservation", "tickets", "cinema", "movie", "event", "hotel", "travel", "flight", "appointment", "calendar", "stay"],
+    "sections": [
+      {"slot": "Dates (stays)", "pick": ["stay-picker"], "alternatives": [], "why": "Date range with nightly prices."},
+      {"slot": "Time (appointments)", "pick": ["slot-picker"], "alternatives": ["timezone-planner"], "why": "timezone-planner when people are in different zones."},
+      {"slot": "Seats (events)", "pick": ["seat-map"], "alternatives": [], "why": "Show seat selection."},
+      {"slot": "Pass", "pick": ["boarding-pass"], "alternatives": ["card-flip"], "why": "The confirmation artifact."}
+    ],
+    "optional": ["location-picker", "wheel-picker", "tear-button", "slide-to-confirm"],
+    "avoid": ["Installing all four pickers when the product books only one kind of thing"]
+  },
+  {
+    "id": "social",
+    "title": "Social media or creator tool",
+    "keywords": ["social media", "creator", "scheduler", "post composer", "content calendar", "accounts", "platforms", "publishing"],
+    "sections": [
+      {"slot": "Connect accounts", "pick": ["platform-picker"], "alternatives": [], "why": "Add-account flow."},
+      {"slot": "Account overview", "pick": ["account-card"], "alternatives": [], "why": "Connected account with recent activity."},
+      {"slot": "Media upload", "pick": ["ai-upload"], "alternatives": ["file-upload"], "why": "ai-upload sits inside a chat; file-upload is the general queue."},
+      {"slot": "Publish result", "pick": ["ai-post"], "alternatives": [], "why": "Per-network status for a multi-account post."},
+      {"slot": "No posts yet", "pick": ["stacked-empty-state"], "alternatives": ["empty-state"], "why": "First-run state."}
+    ],
+    "optional": ["metric-card", "activity-terrain", "contact-sheet", "profile-dropdown"],
+    "avoid": ["Showing a platform as connected before the OAuth flow succeeds"]
+  },
+  {
+    "id": "media-editor",
+    "title": "Photo, video or audio tool",
+    "keywords": ["photo editor", "video editor", "media", "gallery", "image crop", "podcast", "transcript", "photography", "image gallery"],
+    "sections": [
+      {"slot": "Browse", "pick": ["lightbox-grid"], "alternatives": ["contact-sheet"], "why": "contact-sheet when the job is selecting from a shoot."},
+      {"slot": "Straighten", "pick": ["photo-straighten"], "alternatives": [], "why": "Photo levelling."},
+      {"slot": "Crop focus", "pick": ["focal-point-picker"], "alternatives": [], "why": "One focal point, many crops."},
+      {"slot": "Video trim", "pick": ["clip-trimmer"], "alternatives": [], "why": "Trim timeline."},
+      {"slot": "Transcript", "pick": ["synced-transcript"], "alternatives": [], "why": "Needs your own audio clock; playback is simulated."},
+      {"slot": "Tools", "pick": ["toolbar"], "alternatives": ["marking-menu"], "why": "Editor tool access."}
+    ],
+    "optional": ["file-upload", "undo-button", "save-status"],
+    "avoid": ["Assuming these export edited files: connect their callbacks to your own processing"]
+  },
+  {
+    "id": "app-shell",
+    "title": "App shell, editor and settings",
+    "keywords": ["app shell", "settings", "account", "navigation", "editor", "notes", "document", "productivity", "workspace", "sidebar", "profile"],
+    "sections": [
+      {"slot": "Command access", "pick": ["action-search-bar"], "alternatives": ["command-button"], "why": "Keyboard-first actions."},
+      {"slot": "Account", "pick": ["profile-dropdown"], "alternatives": [], "why": "Account switch, theme and sign out."},
+      {"slot": "Settings pages", "pick": ["stack-panel"], "alternatives": ["smooth-tab"], "why": "stack-panel drills down, smooth-tab switches peers."},
+      {"slot": "Save state", "pick": ["save-status"], "alternatives": [], "why": "Autosave feedback."},
+      {"slot": "Async feedback", "pick": ["promise-toast"], "alternatives": ["status-island"], "why": "promise-toast for one task, status-island for many."},
+      {"slot": "Destructive action", "pick": ["hold-button"], "alternatives": ["undo-button"], "why": "Prefer undo when the action can be reversed; hold when it cannot."}
+    ],
+    "optional": ["switch-button", "morphic-navbar", "toolbar", "team-selector", "avatar-picker", "signature-pad"],
+    "avoid": ["Expecting sidebar, dialog, form or table primitives: use shadcn/ui for those"]
+  },
+  {
+    "id": "onboarding",
+    "title": "Onboarding and first-run states",
+    "keywords": ["onboarding", "signup", "first run", "empty state", "welcome", "setup flow", "new user"],
+    "sections": [
+      {"slot": "Identity", "pick": ["avatar-picker"], "alternatives": [], "why": "Avatar generated from the user's name."},
+      {"slot": "Team size", "pick": ["team-selector"], "alternatives": [], "why": "Seat count with optional price."},
+      {"slot": "Connect services", "pick": ["platform-picker"], "alternatives": ["ai-connect"], "why": "Account linking."},
+      {"slot": "Empty workspace", "pick": ["empty-state"], "alternatives": ["stacked-empty-state"], "why": "Turns the empty list into the first item."}
+    ],
+    "optional": ["loader", "inline-alert", "particle-button"],
+    "avoid": ["Suggesting the Pro onboarding-checklist as free: it is not in the open registry"]
+  }
+]

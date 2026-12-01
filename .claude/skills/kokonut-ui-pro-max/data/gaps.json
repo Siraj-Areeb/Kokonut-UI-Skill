@@ -1,0 +1,12 @@
+[
+  {"phrases": ["data table", "datatable", "data grid"], "need": "a data table", "instead": "shadcn/ui table with TanStack Table"},
+  {"phrases": ["pricing table", "pricing section", "pricing page", "pricing plans"], "need": "a pricing table", "instead": "build it with shadcn/ui card and button; team-selector only covers choosing a seat count"},
+  {"phrases": ["otp", "one time password", "verification code"], "need": "an OTP input", "instead": "shadcn/ui input-otp"},
+  {"phrases": ["sidebar", "side nav"], "need": "a sidebar", "instead": "shadcn/ui sidebar"},
+  {"phrases": ["dialog", "modal"], "need": "a general dialog", "instead": "shadcn/ui dialog; morph-popover and smooth-drawer are specialised alternatives"},
+  {"phrases": ["bar chart", "line chart", "pie chart", "charts", "chart library"], "need": "general charts", "instead": "shadcn/ui chart (Recharts); Kokonut only has specialised data visuals"},
+  {"phrases": ["login", "sign in form", "signup form", "auth form", "contact form", "form validation"], "need": "form or auth blocks", "instead": "shadcn/ui form fields with your auth provider"},
+  {"phrases": ["footer"], "need": "a footer", "instead": "plain Tailwind"},
+  {"phrases": ["testimonial", "testimonials"], "need": "testimonials", "instead": "plain Tailwind with shadcn/ui card"},
+  {"phrases": ["faq", "accordion"], "need": "an FAQ or accordion", "instead": "shadcn/ui accordion"}
+]

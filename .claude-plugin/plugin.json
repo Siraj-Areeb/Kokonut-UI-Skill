@@ -1,0 +1,8 @@
+{
+  "name": "kokonut-ui-pro-max",
+  "description": "Kokonut UI design and implementation intelligence: offline component search, page recipes, integration rules and a project readiness check. Community skill, not affiliated with Kokonut UI.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "keywords": ["kokonutui", "ui", "react", "tailwind", "shadcn", "ai-chat", "ai-skill"],
+  "skills": "./.claude/skills/"
+}

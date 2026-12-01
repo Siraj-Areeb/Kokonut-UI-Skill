@@ -1,0 +1,15 @@
+{
+  "name": "kokonut-ui-pro-max-skill",
+  "owner": {
+    "name": "kokonut-ui-pro-max contributors"
+  },
+  "plugins": [
+    {
+      "name": "kokonut-ui-pro-max",
+      "source": "./",
+      "description": "Kokonut UI design and implementation intelligence for AI coding assistants.",
+      "version": "1.0.0",
+      "category": "design"
+    }
+  ]
+}
